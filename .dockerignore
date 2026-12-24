@@ -1,0 +1,37 @@
+# Version control and CI
+.git/
+.gitignore
+.github/
+
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local environments
+.venv/
+venv/
+env/
+
+# Secrets: never bake these into an image layer
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# Downloaded data (the image fetches its own)
+nltk_data/
+.cache/
+downloads/
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Local archives
+*.zip
+*.log

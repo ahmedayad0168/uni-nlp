@@ -1,0 +1,33 @@
+# Bilingual Search Agent - runtime dependencies.
+# These exact versions were installed and run together on Python 3.10; the
+# Dockerfile targets Python 3.11. Everything below ships as a manylinux wheel,
+# so no compiler is needed in the image.
+
+# UI
+streamlit==1.65.0
+
+# Web search
+ddgs==9.16.1
+
+# LLM provider (OpenRouter speaks the OpenAI API)
+openai==3.76.1
+
+# Ranking: BM25S + dense embeddings
+bm25s==0.3.17
+numpy==2.2.6
+sentence-transformers==6.3.0
+# The Dockerfile installs the CPU-only build of this version from
+# https://download.pytorch.org/whl/cpu first, so pip finds it already satisfied
+# and never pulls the CUDA wheels.
+torch==2.14.1
+
+# Configuration and typed contracts (schemas.py)
+pydantic==2.14.4
+pydantic-settings==2.15.0
+
+# Preprocessing
+spacy==3.8.21
+en-core-web-sm @ https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl
+nltk==3.10.4
+symspellpy==6.10.2
+ar_corrector==1.1.6
