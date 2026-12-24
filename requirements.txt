@@ -1,7 +1,3 @@
-# Streamlit Community Cloud / any pip install: take torch from the CPU index.
-# Without this line pip downloads the multi-GB CUDA wheels and the build dies.
---extra-index-url https://download.pytorch.org/whl/cpu
-
 # Bilingual Search Agent - runtime dependencies.
 # These exact versions were installed and run together on Python 3.10; the
 # Dockerfile targets Python 3.11. Everything below ships as a manylinux wheel,
@@ -20,8 +16,9 @@ openai==3.76.1
 bm25s==0.3.17
 numpy==2.2.6
 sentence-transformers==6.3.0
-# CPU-only build, taken from the --extra-index-url above.
-torch==2.14.1
+# Hugging Face ZeroGPU only accepts these torch versions: 2.13.0, 2.12.1, 2.11.0,
+# 2.10.0, 2.9.1, 2.8.0. The Space image already ships one of them.
+torch==2.13.0
 
 # Configuration and typed contracts (schemas.py)
 pydantic==2.14.4
