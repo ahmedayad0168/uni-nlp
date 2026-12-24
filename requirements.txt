@@ -1,3 +1,7 @@
+# Streamlit Community Cloud / any pip install: take torch from the CPU index.
+# Without this line pip downloads the multi-GB CUDA wheels and the build dies.
+--extra-index-url https://download.pytorch.org/whl/cpu
+
 # Bilingual Search Agent - runtime dependencies.
 # These exact versions were installed and run together on Python 3.10; the
 # Dockerfile targets Python 3.11. Everything below ships as a manylinux wheel,
@@ -16,9 +20,7 @@ openai==3.76.1
 bm25s==0.3.17
 numpy==2.2.6
 sentence-transformers==6.3.0
-# The Dockerfile installs the CPU-only build of this version from
-# https://download.pytorch.org/whl/cpu first, so pip finds it already satisfied
-# and never pulls the CUDA wheels.
+# CPU-only build, taken from the --extra-index-url above.
 torch==2.14.1
 
 # Configuration and typed contracts (schemas.py)
