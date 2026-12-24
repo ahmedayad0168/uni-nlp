@@ -25,6 +25,11 @@ try:
 except Exception:  # not on a ZeroGPU Space (local run, CPU Space, Docker)
     pass
 
+# Everything here runs on CPU, but ZeroGPU's torch reports a CUDA device, so
+# sentence-transformers would try to use it and hit ZeroGPU's CUDA emulation.
+# Hiding the GPU keeps torch on CPU. Must happen before torch is imported.
+os.environ["CUDA_VISIBLE_DEVICES"] = ""
+
 import nltk
 
 # The Space image ships no NLTK data, so fetch the corpora the pipeline needs
