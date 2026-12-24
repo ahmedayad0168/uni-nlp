@@ -10,6 +10,16 @@ from __future__ import annotations
 
 import os
 
+import nltk
+
+# The Space image ships no NLTK data, so fetch the corpora the pipeline needs
+# before text.preprocess_text is imported (it reads stopwords at import time).
+for _pkg in ("stopwords", "punkt", "punkt_tab", "wordnet", "omw-1.4"):
+    try:
+        nltk.download(_pkg, quiet=True)
+    except Exception:  # noqa: BLE001 - a missing corpus surfaces in the UI, not here
+        pass
+
 import gradio as gr
 
 from llm.agent import BilingualSearchAgent
