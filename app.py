@@ -10,6 +10,21 @@ from __future__ import annotations
 
 import os
 
+# ZeroGPU Spaces require two things at import time: the `spaces` package must be
+# imported before anything that touches CUDA (torch, via sentence-transformers),
+# and at least one @spaces.GPU function must exist. This app runs on CPU, so the
+# function below is only there to satisfy the platform check and is never called.
+try:
+    import spaces
+
+    @spaces.GPU
+    def _zerogpu_ready() -> str:
+        """Placeholder GPU function required by ZeroGPU Spaces at startup."""
+        return "ok"
+
+except Exception:  # not on a ZeroGPU Space (local run, CPU Space, Docker)
+    pass
+
 import nltk
 
 # The Space image ships no NLTK data, so fetch the corpora the pipeline needs
