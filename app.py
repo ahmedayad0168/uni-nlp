@@ -5,7 +5,18 @@ Streamlit UI for the Bilingual (Arabic & English) Search Agent.
 
 from __future__ import annotations
 
+import os
+
 import streamlit as st
+
+# Streamlit Community Cloud hands secrets over through st.secrets, not the
+# process environment. Copy them across before anything reads Settings, so the
+# same code works locally with a .env file and on Cloud with app secrets.
+try:
+    for _secret_key, _secret_value in st.secrets.items():
+        os.environ.setdefault(str(_secret_key), str(_secret_value))
+except Exception:
+    pass  # no secrets configured locally is fine
 
 from llm.agent import BilingualSearchAgent
 from llm.provider import FREE_OPENROUTER_MODELS, OpenRouterProvider
