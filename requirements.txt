@@ -21,7 +21,8 @@ sentence-transformers==6.3.0
 torch==2.13.0
 
 # Configuration and typed contracts (schemas.py)
-pydantic==2.14.4
+# Gradio 6.34 (installed by the Space) requires pydantic <=2.12.5, so stay under it.
+pydantic==2.12.5
 pydantic-settings==2.15.0
 
 # Preprocessing
