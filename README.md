@@ -1,3 +1,13 @@
+---
+title: Bilingual Search Agent
+emoji: 🔎
+colorFrom: indigo
+colorTo: purple
+sdk: gradio
+app_file: app.py
+pinned: false
+---
+
 # Bilingual Search Agent (Arabic & English)
 
 A small research assistant for Arabic, English and mixed queries. It cleans and
